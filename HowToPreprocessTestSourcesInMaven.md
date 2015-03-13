@@ -24,6 +24,5 @@ The Feature is added in 5.3.4 version. The Preprocessor can't preprocess both so
           </execution>
         </executions>
       </plugin>
-
-In the case we have two calls for preprocessing for source generation and test source generation. For tests we need turn on special flag useTestSources (which is false by default), the flag activates processing test folders in maven context.
 ```
+In the case we have two calls for preprocessing for source generation and test source generation. For tests we need turn on special flag useTestSources (which is false by default), the flag activates processing test folders in maven context.
