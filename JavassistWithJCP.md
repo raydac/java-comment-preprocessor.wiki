@@ -143,7 +143,7 @@ looks much better and less manual work, reading and editing will make much less 
 
 #Sources of the example#
 
-The Demo project sources can be downloaded from google drive. It is a maven project and after unzipping it can be started with maven command
+[The Demo project sources can be downloaded from google drive.](https://googledrive.com/host/0BxHnNp97IgMRckZhaG5tT0RTSGM/JCPJavassistDemo.zip) It is a maven project and after unzipping it can be started with maven command
 ```
  mvn clean install exec:java
 ```
