@@ -1,5 +1,5 @@
-Now a lot of android projects are based on Gradle, it is very easy to inject preprocessing and into this building process.
-As the first one create __'preprocess.gradle'__ into the root of your Gradle based Android project, next to the 'build.gradle' and place into the file strings below
+Today usage of Gradle for Android developments becomes more and more popular so that I made some investigation how to inject the Java Comment Preprocessor into such build process (JCP supports Maven and ANT out of the box). Because the preprocessor supports ANT and Gradle has very nice integration with it, then I use ANT part of the preprocessor.
+As the first one let's create __'preprocess.gradle'__ in the root of your Gradle based Android project, just next to the 'build.gradle' file and then will fill the new created file by text below
 ```groovy
 // the folder contains the result
 def preprocessRoot = 'preprocessed'
@@ -51,8 +51,8 @@ task preprocess << {
 
 preBuild.dependsOn preprocess
 ```
-then add string below into __'build.gradle'__ for instance just after `apply plugin: 'com.android.application``
+then let's open __'build.gradle'__ and add one more string to call our created gradle script, for instance place the call just after `apply plugin: 'com.android.application``
 ```
 apply from: 'preprocess.gradle'
 ```
-after listed operations, JCP will be preprocessing your source and resource folders, of course the example developed for common standard case with one source and one resource folders for more complex cases you should adapt it manually
+the shown script will pre-process both source and resource folders, the script supports regular standard case when project has only source folder and only resource folder and for more complex cases the script should be adapted.
