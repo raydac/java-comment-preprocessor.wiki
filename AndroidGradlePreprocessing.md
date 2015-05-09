@@ -1,5 +1,5 @@
-Today usage of Gradle for Android developments becomes more and more popular so that I made some investigation how to inject the Java Comment Preprocessor into such build process (JCP supports Maven and ANT out of the box). Because the preprocessor supports ANT and Gradle has very nice integration with it, then I use ANT part of the preprocessor.
-As the first one let's create __'preprocess.gradle'__ in the root of your Gradle based Android project, just next to the 'build.gradle' file and then will fill the new created file by text below
+Today usage of Gradle for Android developments becomes more and more popular so I made some investigation how to inject the Java Comment Preprocessor into such build process (JCP supports Maven and ANT out of the box). Because the preprocessor supports ANT and Gradle has very nice integration with it, then I use ANT part of the preprocessor.
+At First let's create __'preprocess.gradle'__ in the root of your Gradle based Android project, just next to the 'build.gradle' file and then we will fill the new created file by the text below
 ```groovy
 // the folder contains the result
 def preprocessRoot = 'preprocessed'
