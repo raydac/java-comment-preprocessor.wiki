@@ -1,5 +1,5 @@
 Sometime you need to use [maven-source-plugin](https://maven.apache.org/plugins/maven-source-plugin/) to collect your sources. The Plugin has pair goals for such action:
-- __jar__ - is used to bundle the main sources of the project into a jar archive, __it is enforcing full build cycle__ and sources will be regenerated
-- __jar-no-fork__ - is similar to jar but __does not fork the build lifecycle__  
+- ___jar___ - is used to bundle the main sources of the project into a jar archive, __it is enforcing full build cycle__ and sources will be regenerated
+- ___jar-no-fork___ - is similar to ___jar___ but __does not fork the build lifecycle__  
 
 so, if you use maven-source-plugin with jcp (plugin), then if you start the __jar__ goal then the source plugin will restart build process and there will be double preprocessing of sources and inside of result package __you will get preprocessed sources__, if you start __jar-no-fork__ goal then non-preprocessed sources will be presented in the result archive
