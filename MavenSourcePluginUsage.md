@@ -1,4 +1,4 @@
-Sometime you need to use [maven-source-plugin](https://maven.apache.org/plugins/maven-source-plugin/) to collect your sources. The Plugin has pair goals for such action:
+Sometime you need to use [maven-source-plugin](https://maven.apache.org/plugins/maven-source-plugin/) to collect your sources. The Maven source plugin has pair goals for such action:
 - ___jar___ - is used to bundle the main sources of the project into a jar archive, __it is enforcing full build cycle__ and sources will be regenerated
 - ___jar-no-fork___ - is similar to ___jar___ but __does not fork the build lifecycle__  
 
