@@ -91,6 +91,12 @@ To keep directives and non-executing lines of code as commented ones to preserve
 ```
 keepLines="true"
 ```
+###compareDestination###
+
+The Directive allows to avoid overriding of existing files with the same content. Sometime it is useful if you have something in your build process, what observes folders and make actions for changes. With the parameter, JCP will be comparing file content and if the same then it will not be rewritten. The Action makes overhead!
+```
+compareDestination="true"
+```
 ##cfgFile##
 
 It is an inside task tag (!) and you can use it to define a preprocessor configuration file to be loaded and interpeted by the preprocessor before start.
