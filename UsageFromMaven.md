@@ -89,9 +89,14 @@ The tag describes the section where you can set some configuration files which w
 </cfgFiles>
 ```
 ##`<useTestSources>`##
-By default JCP preprocesses sourc folders of project but sometime needed preprocessing of test source folders, the useTestSources flag allows to turn on the mode of test folder preprocessing.
+By default JCP processing source folders of project but sometime it is needed to preprocess and test source folders, the useTestSources flag allows to turn on such mode and the project test folder also will be preprocessed.
 ```
 <useTestSources>true</useTestSources>
+```
+##`<compareDestination>`##
+By default JCP just overriding files by new generated ones. To avoid such situation, for instance if there are presented another plugins which make reaction for changes, you can use `compareDestination`. if make it `true` then JCP will compare content before overriding and if destination file is presented and has the same content then the file will not be rewritten. The Action makes some overhead! 
+```
+<compareDestination>true</compareDestination>
 ```
 #Maven property access#
 The preprocessor allows to get access to some maven properties and use them as global variables. All those properties has the "mvn." prefix. You must keep in mind that all those properties are accessible only for reading and represented as String values, they can't be changed, any attempt to write will throw an exception. The list of allowed properties below
