@@ -2,6 +2,9 @@
 
 Nowadays Maven has become the main build tool for Java developers thus the JCP preprocessor has an embedded maven plugin to support the maven development cycle.
 
+# Usage of JCP with maven-source-plugin
+If your project uses maven-source-plugin then please take a look how [it will be working with JCP](#MavenSourcePluginUsage).
+
 #Default phase and goal
 
 The default phase for the preprocessor is "generate-sources" and the goal is "preprocess".
