@@ -3,7 +3,7 @@
 Nowadays Maven has become the main build tool for Java developers thus the JCP preprocessor has an embedded maven plugin to support the maven development cycle.
 
 # Usage of JCP with maven-source-plugin
-If your project uses maven-source-plugin then please take a look how [it will be working with JCP](#MavenSourcePluginUsage).
+If your project uses maven-source-plugin then please take a look how [it will be working with JCP](https://github.com/raydac/java-comment-preprocessor/wiki/HowToPreprocessTestSourcesInMaven).
 
 #Default phase and goal
 
