@@ -39,13 +39,13 @@ task preprocess << {
     ant.taskdef(resource: 'com/igormaznitsa/jcp/ant/antlib.xml', classpath: jcpjar)
 
     println('Preprocessed SRC : '+preprocessSrc)
-    ant.preprocess(excluded:"bin,jpg,png,ico,gif.svg", processing:'java,xml', source: originalSrc, destination: preprocessSrc){
+    ant.preprocess(excluded:"none", processing:'java,xml', source: originalSrc, destination: preprocessSrc){
         global(name:'someTestGlobalVar',value:'its value')
         // cfgFile(file:'./jcpvars.cfg')
     }
 
     println('Preprocessed RES : '+preprocessRes)
-    ant.preprocess(excluded:"bin,jpg,png,ico,gif.svg", processing:'java,xml', source: originalRes, destination: preprocessRes){
+    ant.preprocess(excluded:"none", processing:'java,xml', source: originalRes, destination: preprocessRes){
        // cfgFile(file:'./jcpvars.cfg')
     }
 
