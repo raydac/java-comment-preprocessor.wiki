@@ -25,6 +25,19 @@ The common example of the preprocessor usage from the Apache Ant you can see bel
 As you can see it is very easy. The ant task descriptors are placed in the com/igormaznitsa/jcp/ant folder and there are both the task.properties and the antlib.xml.
 
 #Ant task parameters#
+##allowWhitespace##
+
+The Boolean flag allows whitespace between directive and comment chars.
+```
+allowWhitespace="true"
+```
+it allows to preprocess code like below
+```
+// #if VAR=="hello"
+// $$ print some
+// #endif
+```
+
 ##source##
 
 The task attribute allows to set the preprocessing source roots, you can use several semi separated roots. The default value is "./"
