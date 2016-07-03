@@ -10,7 +10,11 @@ If your project uses maven-source-plugin then please take a look how [it will be
 The default phase for the preprocessor is "generate-sources" and the goal is "preprocess".
 #Configuration parameters
 ##`<allowWhitespace>`##
-The Flag is added since 6.1.0 version, it allows to enable whitespace between directive and comment chars, it makes possible to preprocess such code, by default the flag is off
+The Flag is added since 6.1.0 version, it allows to enable whitespace between directive and comment chars
+```
+<allowWhitespace>true</allowWhitespace>
+```
+it makes possible to preprocess such code, by default the flag is off
 ```
 //   #if VAR=="hello"
 // $$ print something
