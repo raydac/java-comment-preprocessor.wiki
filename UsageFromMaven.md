@@ -9,6 +9,13 @@ If your project uses maven-source-plugin then please take a look how [it will be
 
 The default phase for the preprocessor is "generate-sources" and the goal is "preprocess".
 #Configuration parameters
+##`<allowWhitespace>`##
+The Flag is added since 6.1.0 version, it allows to enable whitespace between directive and comment chars, it makes possible to preprocess such code, by default the flag is off
+```
+//   #if VAR=="hello"
+// $$ print something
+// #endif
+```
 ##`<source>`##
 The parameter allows to set the source directory where the preprocessor will be looking for texts to preprocess, there can be several source roots separated by the ';' char. If the parameter is not set then the preprocessor will be used inside maven project compilation roots.
 ```
