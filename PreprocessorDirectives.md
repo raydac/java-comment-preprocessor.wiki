@@ -2,6 +2,15 @@
 
 #Preprocessor directives#
 
+Every directive of the preprocessor is placed in commented line
+```
+//#directive
+```
+by default you can't have whitespace between directive and comment char but you can enable it by special option and in the case such directive will be processed
+```
+//  #directive
+```
+
 The Preprocessor is two-pass one so that there are directives working only during the first pass and only during the second pass
 - **//#local** make local definition which is visilble only in the current file context (2th pass)
 ```
@@ -289,6 +298,7 @@ The Preprocessor is two-pass one so that there are directives working only durin
 
 #Functions#
 - **abs** get absolute value of numeric value abs (INT) | ANY abs (FLOAT)?
+- **binfile** convert binary file into string, STR binfile(STR,STR), it supports generation of strings in BASE64 format and format of java byte array, the second argument allows to select format "base64"|"base64s"|"byte[]"|"byte[]s"
 - **round** round float value to nearest integer round (FLOAT) | INT round (INT)?
 - **str2int** convert string into integet number str2int (STR)?
 - **str2web** escape string for HTML3 str2web (STR)?
