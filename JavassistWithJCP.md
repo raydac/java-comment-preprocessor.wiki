@@ -1,4 +1,4 @@
-#Introduction#
+# Introduction
 
 [Javassist] is a great Java framework, it allows to change bytecode on fly and make dynamic compilation of sources written in Java like language. it works great and in use in many great tools like [JRebel] and [XRebel]. Lets take a look at some example of [Javassist usage]
 ```Java
@@ -29,14 +29,14 @@ public void insertTimingIntoMethod(String targetClass, String targetMethod) thro
 ```
 and it is very easy case of javassist usage but as you can see it is very easy to make error or typo in such "string-programming" and imagine that you need write 500-1000 lines of such "string" code, it can make you crazy especially if take in count that the error will be detected mainly in run-time.
 
-#How JCP can help#
+# How JCP can help
 
 Since 6.0 version in JCP has been added pair new functions which allows to decrease complexity of "string" programming for Javassist, those functions are **evalfile()** and **str2java()**.
 
  - **str evalfile(str)** allows to preprocess some external file defined by string name and return the preprocessing result as a string
  - **str str2java(str,bool)** allows to escape a string into java compatible format and also to cut the string to well formed lines. 
 
-#The Problem#
+# The Problem
 
 Let's imagine that we also have a need to insert a prefix into a class method to catch execution and return another data and the method looks like below
 ```Java
@@ -90,7 +90,7 @@ public class _extractExtensionMethod {
 ```
 looks a bit strange of course if you don't have experience in work with JCP but there is very important profit, as minimum 80% of your code in the class can be refactored and controlled by IDE and chance to get typo much less. The Class has active ```//#excludeif``` so that it will not be included into result of preprocessing and different not-needed parts of the class included in ```//#-..//#+``` and they will be cutted from preprocessing result. The Trick with ```//-//``` allows to get after preprocessing $1 as the result.
 
-#Adapt our main class to use the external one#
+# Adapt our main class to use the external one
 
 We need just to remove all our "string-programming" code and replace it by result of preprocessing for the class extractExtensionMethod.java, true as the second parameter for str2java() shows that the result will be not only escaped but also formed as a concatenation of strings prepared to be used as argument in Java sources
 ```Java
@@ -108,7 +108,7 @@ public static Class<?> prepare() throws Exception {
 ```
 now looks much better
 
-#Result#
+# Result
 
 Let start preprocessing of the example and check the result. The Generated file will have such prepare() method
 ```Java
@@ -141,7 +141,7 @@ Let start preprocessing of the example and check the result. The Generated file 
 ```
 looks much better and less manual work, reading and editing will make much less pain and dramatically decreased chance of typos.
 
-#Sources of the example#
+# Sources of the example
 
 [The Zipped Demo project sources can be downloaded from here.](http://igormaznitsa.com/downloads/zips/jcpjavassist.zip) It is a maven project and after unzipping it can be started with maven command
 ```
