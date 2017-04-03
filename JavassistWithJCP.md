@@ -139,7 +139,7 @@ Let start preprocessing of the example and check the result. The Generated file 
       return ctClazz.toClass();
   }
 ```
-looks much better and less manual work, reading and editing will make much less pain and dramatically decreased chance of typos.
+looks much better and less manual work, reading and editing will make much less pain and dramatically decreased chance of typos. There are injected even spaces from original file, there is function `STR trimlines(STR)` to exclude spaces and empty lines, since 6.1.2 version. 
 
 # Sources of the example
 
