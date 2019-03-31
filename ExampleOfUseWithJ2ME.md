@@ -1,4 +1,4 @@
-An Example of J2ME usage of the JCP to implement a Sound Manager supports devices from different vendors
+Example of Java class which I developed for J2ME in 2003, the class implements a sound manager for J2ME mobile game. It is a good example how preprocessing helps to keep many code variants in same class.     
 ```Java
 
 
