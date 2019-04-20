@@ -23,7 +23,7 @@ preBuild.dependsOn preprocess
 ```
 I made experiments with Android project created with Android Plug-in under Intellij IDEA and played with `build.gradle` on App module level which is created by the plug-in. So that whole `build.gradle` in my case looked like
 ```gradle
-// section for preprocessor
+// download and add the preprocessor plugi-in into class path
 buildscript {
     repositories {
         mavenLocal()
@@ -34,7 +34,7 @@ buildscript {
     }
 }
 apply plugin: 'com.igormaznitsa.jcp'
-// end section for preprocessor
+// end section for preprocessor adding
 
 apply plugin: 'com.android.application'
 
@@ -66,7 +66,8 @@ dependencies {
     androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
 }
 
-// preprocessor settings
+// here we should provide parameters for preprocessing
+// and add hook to make preprocessing before build 
 preprocessSettings {
     def targetFolder = 'build/preprocessed/java'
     target = file(targetFolder)
