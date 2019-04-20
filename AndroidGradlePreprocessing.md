@@ -21,7 +21,7 @@ preprocessSettings {
 }
 preBuild.dependsOn preprocess
 ```
-I made experiments with Android project created with Android Plug-in under Intellij IDEA and played with `build.gradle` on App module level which is created by the plug-in. So total build.gradle in my case looked like
+I made experiments with Android project created with Android Plug-in under Intellij IDEA and played with `build.gradle` on App module level which is created by the plug-in. So that whole `build.gradle` in my case looked like
 ```gradle
 // section for preprocessor
 buildscript {
