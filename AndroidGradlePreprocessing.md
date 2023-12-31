@@ -6,7 +6,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.igormaznitsa:jcp:7.0.1'
+        classpath 'com.igormaznitsa:jcp:7.1.0'
     }
 }
 apply plugin: 'com.igormaznitsa.jcp'
@@ -30,7 +30,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.igormaznitsa:jcp:7.0.1'
+        classpath 'com.igormaznitsa:jcp:7.1.0'
     }
 }
 apply plugin: 'com.igormaznitsa.jcp'
