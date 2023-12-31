@@ -1,6 +1,6 @@
 # Introduction
 
-[Javassist] is a great Java framework, it allows to change bytecode on fly and make dynamic compilation of sources written in Java like language. it works great and in use in many great tools like [JRebel] and [XRebel]. Lets take a look at some example of [Javassist usage]
+[Javassist] stands out as a robust Java framework renowned for its capability to dynamically alter bytecode and perform on-the-fly compilation of Java-like language sources. Its effectiveness is evident through its widespread adoption in prominent tools such as JRebel and XRebel. Now, let's delve into an illustrative example showcasing the practical usage of [Javassist].
 ```Java
 public void insertTimingIntoMethod(String targetClass, String targetMethod) throws NotFoundException, CannotCompileException, IOException {
       Logger logger = Logger.getLogger("Javassist");
@@ -27,18 +27,17 @@ public void insertTimingIntoMethod(String targetClass, String targetMethod) thro
       }
    }
 ```
-and it is very easy case of javassist usage but as you can see it is very easy to make error or typo in such "string-programming" and imagine that you need write 500-1000 lines of such "string" code, it can make you crazy especially if take in count that the error will be detected mainly in run-time.
+This represents a straightforward example of utilizing Javassist. However, it illustrates the potential for errors or typos within this form of "string-programming." Imagine having to compose 500 to 1000 lines of such "string" code – the likelihood of mistakes increases significantly. This situation can be exasperating, especially considering that errors are primarily detected during runtime.
 
 # How JCP can help
 
-Since 6.0 version in JCP has been added pair new functions which allows to decrease complexity of "string" programming for Javassist, those functions are **evalfile()** and **str2java()**.
-
- - **str evalfile(str)** allows to preprocess some external file defined by string name and return the preprocessing result as a string
- - **str str2java(str,bool)** allows to escape a string into java compatible format and also to cut the string to well formed lines. 
+In the JCP version 6.0, two new functions have been introduced to simplify "string" programming within [Javassist]: `evalfile()` and `str2java()`.   
+- **str evalfile(str)**: This function facilitates the preprocessing of an external file specified by a string name and retrieves the preprocessing result as a string.
+- **str str2java(str,bool)**: Allows for the transformation of a string into a Java-compatible format, while also segmenting the string into well-formed lines.
 
 # The Problem
 
-Let's imagine that we also have a need to insert a prefix into a class method to catch execution and return another data and the method looks like below
+Let's consider a scenario where there's a necessity to insert a prefix into a class method for the purpose of intercepting its execution and returning different data. The method structure is as follows:
 ```Java
 public static Class<?> prepare() throws Exception {
       final ClassPool cp = ClassPool.getDefault();
@@ -55,10 +54,9 @@ public static Class<?> prepare() throws Exception {
       return ctClazz.toClass();
   }
 ```
-looks good but it is no so easy to understand logic and editing can make pain and typos, so let's take a look how JCP can help us even in the easy case.
-Form method body as external class
+The approach appears functional, but comprehending its logic can be challenging, and editing might introduce errors and typos. Therefore, let's explore how JCP can assist us even in simpler scenarios.
 
-Let's create one more class in the same package and name it extractExtensionMethod.java and place inside the file all we need
+To enhance clarity and ease of editing, we can extract the method body into an external class. We'll create an additional class within the same package named `extractExtensionMethod.java` and house within it all the necessary code.
 ```Java
 //#excludeif true
 //#-
@@ -88,11 +86,13 @@ public class _extractExtensionMethod {
 }
 //+
 ```
-looks a bit strange of course if you don't have experience in work with JCP but there is very important profit, as minimum 80% of your code in the class can be refactored and controlled by IDE and chance to get typo much less. The Class has active ```//#excludeif``` so that it will not be included into result of preprocessing and different not-needed parts of the class included in ```//#-..//#+``` and they will be cutted from preprocessing result. The Trick with ```//-//``` allows to get after preprocessing $1 as the result.
+It might seem unusual if you're new to working with JCP. However, there's a crucial advantage here: approximately 80% of your code within the class can undergo refactoring and be controlled by the IDE, reducing the likelihood of typos.
+
+The class contains an active `//#excludeif` directive, ensuring it's excluded from the preprocessing result. Unnecessary sections of the class are encompassed by `//#-..//#+`, which are effectively trimmed from the preprocessing output. Leveraging the `//-//` trick enables obtaining `$1` as the resulting output after preprocessing.  
 
 # Adapt our main class to use the external one
 
-We need just to remove all our "string-programming" code and replace it by result of preprocessing for the class extractExtensionMethod.java, true as the second parameter for str2java() shows that the result will be not only escaped but also formed as a concatenation of strings prepared to be used as argument in Java sources
+We simply eliminate all our "string-programming" code and replace it with the result of preprocessing for the `extractExtensionMethod.java` class. By setting the second parameter of str2java() to true, the resultant output won't just be escaped; it will also be structured as a string concatenation, ready to be utilized as an argument in Java sources.   
 ```Java
 public static Class<?> prepare() throws Exception {
       final ClassPool cp = ClassPool.getDefault();
@@ -110,7 +110,7 @@ now looks much better
 
 # Result
 
-Let start preprocessing of the example and check the result. The Generated file will have such prepare() method
+Let's initiate the preprocessing of the example and examine the output. The generated file will contain a `prepare()` method structured as follows:   
 ```Java
   public static Class<?> prepare() throws Exception {
       final ClassPool cp = ClassPool.getDefault();
@@ -139,7 +139,7 @@ Let start preprocessing of the example and check the result. The Generated file 
       return ctClazz.toClass();
   }
 ```
-looks much better and less manual work, reading and editing will make much less pain and dramatically decreased chance of typos. There are injected even spaces from original file, there is function `STR trimlines(STR)` to exclude spaces and empty lines, since 6.1.2 version. 
+This method appears significantly improved, reducing manual effort. Reading and editing become much more manageable, substantially decreasing the probability of typos. Additionally, even the spaces from the original file are injected. Furthermore, there's a function `STR trimlines(STR)` available since version 6.1.2, allowing exclusion of spaces and empty lines.   
 
 # Sources of the example
 
